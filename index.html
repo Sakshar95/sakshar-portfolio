@@ -1,586 +1,120 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
+
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Sakshar Bhardwaj — Data Scientist (AI/ML)</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --bg:#0A0E14;
-    --panel:#111820;
-    --panel-2:#0D1319;
-    --line:#26313D;
-    --line-soft:#1B242C;
-    --text:#E8EDF2;
-    --text-dim:#8A97A3;
-    --amber:#FF9F1C;
-    --amber-dim:#8A5A16;
-    --green:#00D9A3;
-    --red:#FF5C5C;
-  }
-  *{box-sizing:border-box;}
-  html{scroll-behavior:smooth;}
-  body{
-    margin:0;
-    background:var(--bg);
-    color:var(--text);
-    font-family:'IBM Plex Sans',sans-serif;
-    -webkit-font-smoothing:antialiased;
-  }
-  ::selection{background:var(--amber);color:#0A0E14;}
+    <title>Celebrate Saint Patrick's Day with Liberty Liquors!</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 0;
+        }
 
-  .mono{font-family:'IBM Plex Mono',monospace;}
+        .container {
+            width: 100%;
+            max-width: 600px;
+            background-color: #ffffff;
+            margin: auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0px 0px 15px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            overflow: hidden;
+        }
 
-  /* ---------- TICKER ---------- */
-  .ticker-wrap{
-    background:#000;
-    border-bottom:1px solid var(--line);
-    overflow:hidden;
-    white-space:nowrap;
-    padding:7px 0;
-  }
-  .ticker{
-    display:inline-block;
-    padding-left:100%;
-    animation:ticker 32s linear infinite;
-  }
-  @keyframes ticker{
-    0%{transform:translateX(0);}
-    100%{transform:translateX(-100%);}
-  }
-  .ticker span{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12px;
-    letter-spacing:0.5px;
-    margin-right:48px;
-  }
-  .up{color:var(--green);}
-  .down{color:var(--red);}
-  .neu{color:var(--amber);}
+        .header {
+            background: linear-gradient(90deg, #007200, #009900);
+            color: #ffffff;
+            padding: 20px;
+            font-size: 26px;
+            font-weight: bold;
+            border-radius: 10px 10px 0 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
 
-  /* ---------- NAV ---------- */
-  header{
-    position:sticky; top:0; z-index:50;
-    background:rgba(10,14,20,0.95);
-    backdrop-filter:blur(6px);
-    border-bottom:1px solid var(--line);
-  }
-  .nav-inner{
-    max-width:1100px; margin:0 auto;
-    display:flex; align-items:center; justify-content:space-between;
-    padding:16px 24px;
-    flex-wrap:wrap; gap:12px;
-  }
-  .brand{
-    font-family:'IBM Plex Mono',monospace;
-    font-weight:600; font-size:14px;
-    letter-spacing:1px;
-    color:var(--text);
-  }
-  .brand .dot{color:var(--amber);}
-  nav.keys{display:flex; gap:8px; flex-wrap:wrap;}
-  .key{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    letter-spacing:0.5px;
-    color:var(--text);
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-bottom:2px solid var(--amber-dim);
-    padding:7px 10px;
-    border-radius:3px;
-    text-decoration:none;
-    transition:all .15s ease;
-    cursor:pointer;
-  }
-  .key:hover{
-    border-bottom-color:var(--amber);
-    background:#161F29;
-    color:var(--amber);
-  }
-  .key b{color:var(--amber); font-weight:600;}
-  .key:hover b{color:inherit;}
+        .content {
+            padding: 20px;
+            color: #333333;
+            font-size: 16px;
+            line-height: 1.6;
+        }
 
-  /* ---------- HERO ---------- */
-  .hero{
-    max-width:1100px; margin:0 auto;
-    padding:64px 24px 40px;
-  }
-  .prompt-line{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13px;
-    color:var(--green);
-    margin-bottom:18px;
-  }
-  .prompt-line .caret{
-    display:inline-block;
-    width:8px; height:14px;
-    background:var(--green);
-    margin-left:4px;
-    animation:blink 1s step-end infinite;
-    vertical-align:middle;
-  }
-  @keyframes blink{50%{opacity:0;}}
-  h1{
-    font-size:clamp(34px,5vw,54px);
-    margin:0 0 8px;
-    font-weight:600;
-    letter-spacing:-0.5px;
-    line-height:1.05;
-  }
-  .role-line{
-    font-family:'IBM Plex Mono',monospace;
-    color:var(--amber);
-    font-size:16px;
-    margin-bottom:22px;
-    letter-spacing:0.3px;
-  }
-  .lede{
-    max-width:640px;
-    color:var(--text-dim);
-    font-size:15.5px;
-    line-height:1.65;
-    margin-bottom:28px;
-  }
-  .contact-row{
-    display:flex; flex-wrap:wrap; gap:10px 22px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:12.5px;
-    color:var(--text-dim);
-  }
-  .contact-row a{color:var(--text); text-decoration:none; border-bottom:1px solid var(--line);}
-  .contact-row a:hover{color:var(--amber); border-bottom-color:var(--amber);}
+        .product-image {
+            width: 100%;
+            border-radius: 10px;
+            margin-top: 15px;
+        }
 
-  /* ---------- SECTION SCAFFOLDING ---------- */
-  section{
-    max-width:1100px; margin:0 auto;
-    padding:56px 24px;
-    border-top:1px solid var(--line-soft);
-    scroll-margin-top:70px;
-  }
-  .sec-head{
-    display:flex; align-items:baseline; gap:12px;
-    margin-bottom:28px;
-  }
-  .sec-tag{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    color:#000;
-    background:var(--amber);
-    padding:3px 7px;
-    border-radius:2px;
-    font-weight:600;
-    letter-spacing:0.5px;
-  }
-  .sec-title{
-    font-size:22px;
-    font-weight:600;
-    letter-spacing:-0.2px;
-  }
+        .cta-button {
+            background-color: #ffcc00;
+            color: #000;
+            padding: 12px 24px;
+            text-decoration: none;
+            font-size: 18px;
+            font-weight: bold;
+            border-radius: 5px;
+            display: inline-block;
+            margin-top: 20px;
+            transition: 0.3s;
+        }
 
-  /* ---------- EXPERIENCE ---------- */
-  .job{
-    display:grid;
-    grid-template-columns:200px 1fr;
-    gap:24px;
-    padding:22px 0;
-    border-bottom:1px solid var(--line-soft);
-  }
-  .job:last-child{border-bottom:none;}
-  .job-meta{font-family:'IBM Plex Mono',monospace;}
-  .job-co{font-weight:600; font-size:15px; color:var(--text);}
-  .job-role{color:var(--amber); font-size:12.5px; margin-top:4px;}
-  .job-date{color:var(--text-dim); font-size:11.5px; margin-top:8px;}
-  .job ul{margin:0; padding-left:18px; color:var(--text-dim); font-size:14px; line-height:1.7;}
-  .job li{margin-bottom:6px;}
-  .job li b{color:var(--text); font-weight:600;}
+        .cta-button:hover {
+            background-color: #ffdd44;
+            transform: scale(1.05);
+        }
 
-  @media (max-width:680px){
-    .job{grid-template-columns:1fr;}
-  }
+        .footer {
+            background: linear-gradient(90deg, #007200, #009900);
+            color: #ffffff;
+            padding: 12px;
+            font-size: 14px;
+            border-radius: 0 0 10px 10px;
+            margin-top: 20px;
+            font-weight: bold;
+        }
 
-  /* ---------- PROJECTS ---------- */
-  .proj-grid{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(310px,1fr));
-    gap:20px;
-  }
-  .card{
-    background:var(--panel);
-    border:1px solid var(--line);
-    border-radius:6px;
-    overflow:hidden;
-  }
-  .card-bar{
-    display:flex; align-items:center; justify-content:space-between;
-    padding:10px 16px;
-    background:var(--panel-2);
-    border-bottom:1px solid var(--line);
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px;
-    color:var(--text-dim);
-  }
-  .card-bar .idx{color:var(--amber); font-weight:600;}
-  .card-body{padding:20px 18px 22px;}
-  .card-title{font-size:16.5px; font-weight:600; margin-bottom:4px;}
-  .card-sub{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-dim); margin-bottom:14px;}
-  .card-label{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:10.5px; letter-spacing:0.5px;
-    color:var(--amber);
-    margin-top:14px; margin-bottom:4px;
-  }
-  .card-text{font-size:13.8px; color:var(--text-dim); line-height:1.6;}
-  .metrics-row{
-    display:flex; gap:18px; flex-wrap:wrap;
-    margin-top:16px; padding-top:14px;
-    border-top:1px solid var(--line-soft);
-  }
-  .metric{font-family:'IBM Plex Mono',monospace;}
-  .metric .val{color:var(--green); font-size:18px; font-weight:600;}
-  .metric .lab{color:var(--text-dim); font-size:9.5px; letter-spacing:0.5px; margin-top:2px;}
+        .highlight {
+            color: #007200;
+            font-weight: bold;
+        }
 
-  .card.ghost{
-    display:flex; align-items:center; justify-content:center;
-    min-height:220px;
-    border-style:dashed;
-    color:var(--text-dim);
-  }
-  .ghost-inner{text-align:center; padding:30px;}
-  .ghost-inner .mono{font-size:12px; letter-spacing:0.5px;}
-  .ghost-inner .sub{font-size:12.5px; margin-top:8px; color:#5C6874;}
+        .social-icons {
+            margin-top: 15px;
+        }
 
-  /* ---------- SKILLS ---------- */
-  .skill-groups{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(230px,1fr));
-    gap:22px;
-  }
-  .skill-group-label{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px; color:var(--amber);
-    letter-spacing:0.5px;
-    margin-bottom:10px;
-  }
-  .pill-row{display:flex; flex-wrap:wrap; gap:7px;}
-  .pill{
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11.5px;
-    color:var(--text-dim);
-    background:var(--panel);
-    border:1px solid var(--line);
-    padding:5px 10px;
-    border-radius:3px;
-  }
+        .social-icons a {
+            text-decoration: none;
+            margin: 0 10px;
+            display: inline-block;
+        }
 
-  /* ---------- EDUCATION ---------- */
-  .edu-row{
-    display:flex; justify-content:space-between; align-items:baseline;
-    padding:16px 0; border-bottom:1px solid var(--line-soft);
-    flex-wrap:wrap; gap:6px;
-  }
-  .edu-row:last-child{border-bottom:none;}
-  .edu-school{font-weight:600; font-size:15px;}
-  .edu-deg{color:var(--text-dim); font-size:13.5px; margin-top:3px;}
-  .edu-date{font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--text-dim);}
-
-  /* ---------- CONTACT / FOOTER ---------- */
-  footer{
-    max-width:1100px; margin:0 auto;
-    padding:50px 24px 70px;
-    border-top:1px solid var(--line-soft);
-  }
-  .term-box{
-    background:#000;
-    border:1px solid var(--line);
-    border-radius:6px;
-    padding:22px 24px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:13px;
-    line-height:1.9;
-  }
-  .term-box .l1{color:var(--text-dim);}
-  .term-box a{color:var(--green); text-decoration:none;}
-  .term-box a:hover{text-decoration:underline;}
-  .foot-note{
-    text-align:center; margin-top:24px;
-    font-family:'IBM Plex Mono',monospace;
-    font-size:11px; color:#48525C;
-  }
-</style>
+        .social-icons img {
+            width: 30px;
+            height: 30px;
+        }
+    </style>
 </head>
+
 <body>
+    <div class="container">
+        <div class="header">🍀 Saint Patrick's Day Specials at Liberty Liquors! 🍀</div>
+        <div class="content">
+            <p>🍻 Celebrate the luck of the Irish with our special selection of Irish Whiskies & beers! 🍻</p>
+            <p>Whether you enjoy a classic <span class="highlight">Irish Ale</span>, a bold <span class="highlight">Amber Lager</span>, or a smooth <span class="highlight">Red Ale</span>, we’ve got the perfect brew for your festivities!</p><br> <span class="highlight">10% off on all Irish Whiskies</span>
+            <img src="https://i.imghippo.com/files/jDW5259rDc.jpg" alt="Saint Patrick's Day Beers" class="product-image">
+            <p>🍀 <b>Limited-Edition Selections Available Now!</b> 🍀<br>Hurry before they’re gone!</p>
 
-<div class="ticker-wrap">
-  <div class="ticker mono" id="ticker"></div>
-</div>
-
-<header>
-  <div class="nav-inner">
-    <div class="brand">SAKSHAR<span class="dot">•</span>BHARDWAJ</div>
-    <nav class="keys">
-      <a class="key" href="#experience"><b>EXP</b>&lt;GO&gt;</a>
-      <a class="key" href="#projects"><b>PROJ</b>&lt;GO&gt;</a>
-      <a class="key" href="#skills"><b>SKILL</b>&lt;GO&gt;</a>
-      <a class="key" href="#education"><b>EDU</b>&lt;GO&gt;</a>
-      <a class="key" href="#contact"><b>CNTC</b>&lt;GO&gt;</a>
-    </nav>
-  </div>
-</header>
-
-<div class="hero">
-  <div class="prompt-line">&gt; load profile --user sakshar_bhardwaj<span class="caret"></span></div>
-  <h1>Sakshar Bhardwaj</h1>
-  <div class="role-line">DATA SCIENTIST (AI/ML)</div>
-  <p class="lede">
-    Building end-to-end machine learning systems across financial services and healthcare —
-    from risk models processing 10M+ transactions to NLP pipelines extracting signal from
-    unstructured clinical data. Focused on turning messy, high-volume data into decisions people
-    can act on.
-  </p>
-  <div class="contact-row">
-    <a href="mailto:Sakshar.bhardwaj95@gmail.com">Sakshar.bhardwaj95@gmail.com</a>
-    <span>+1 (860) 287-1097</span>
-    <a href="#" target="_blank">LinkedIn ↗</a>
-    <span>Jersey City, NJ</span>
-  </div>
-</div>
-
-<section id="experience">
-  <div class="sec-head">
-    <span class="sec-tag">01</span>
-    <span class="sec-title mono">EXPERIENCE</span>
-  </div>
-
-  <div class="job">
-    <div class="job-meta">
-      <div class="job-co">Cigna</div>
-      <div class="job-role">Data Scientist (AI/ML) Intern</div>
-      <div class="job-date">JUN 2025 — PRESENT</div>
-    </div>
-    <ul>
-      <li>Deployed ML models predicting patient risk scores and utilization patterns, improving early risk identification accuracy by <b>18%</b></li>
-      <li>Built end-to-end pipelines (SQL, AWS S3, Airflow), cutting manual data prep effort by <b>40%</b></li>
-      <li>Applied NLP (spaCy, Transformers) to extract insight from unstructured clinical notes</li>
-      <li>Deployed models via Docker and AWS SageMaker with ongoing performance monitoring</li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="job-meta">
-      <div class="job-co">Capital One</div>
-      <div class="job-role">Data Scientist</div>
-      <div class="job-date">SEP 2022 — DEC 2024</div>
-    </div>
-    <ul>
-      <li>Built predictive credit risk & customer behavior models (XGBoost, Scikit-learn), improving accuracy by <b>22%</b></li>
-      <li>Engineered pipelines across 10M+ record datasets (PySpark, AWS), reducing processing time by <b>35%</b></li>
-      <li>Ran A/B tests on product and risk strategies, driving a <b>12%</b> lift in customer engagement</li>
-      <li>Shipped models via MLflow and Docker, improving deployment speed by <b>28%</b></li>
-    </ul>
-  </div>
-
-  <div class="job">
-    <div class="job-meta">
-      <div class="job-co">Aisera</div>
-      <div class="job-role">Data Science Intern</div>
-      <div class="job-date">AUG 2021 — AUG 2022</div>
-    </div>
-    <ul>
-      <li>Built classification & recommendation models, improving prediction accuracy by <b>16%</b></li>
-      <li>Implemented NLP-based query automation, cutting manual intervention by <b>20%</b></li>
-      <li>Optimized models via hyperparameter tuning, reducing training time by <b>15%</b></li>
-    </ul>
-  </div>
-</section>
-
-<section id="projects">
-  <div class="sec-head">
-    <span class="sec-tag">02</span>
-    <span class="sec-title mono">PROJECT HIGHLIGHTS</span>
-  </div>
-
-  <div class="proj-grid">
-    <div class="card">
-      <div class="card-bar"><span><span class="idx">PROJ 01</span> · CAPITAL ONE</span><span>XGBoost · PySpark · AWS</span></div>
-      <div class="card-body">
-        <div class="card-title">Credit Risk & Customer Behavior Prediction</div>
-        <div class="card-sub">Production ML for financial risk decisions</div>
-
-        <div class="card-label">PROBLEM</div>
-        <div class="card-text">Risk and marketing teams needed faster, more accurate signal on customer credit risk across 10M+ transactional records, where existing models were slow to retrain.</div>
-
-        <div class="card-label">APPROACH</div>
-        <div class="card-text">Built predictive models in XGBoost and Scikit-learn, engineered scalable PySpark/AWS pipelines, and validated impact with structured A/B testing before rollout.</div>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="val">+22%</div><div class="lab">MODEL ACCURACY</div></div>
-          <div class="metric"><div class="val">-35%</div><div class="lab">PROCESSING TIME</div></div>
-          <div class="metric"><div class="val">+12%</div><div class="lab">ENGAGEMENT</div></div>
         </div>
-      </div>
-    </div>
-
-    <div class="card">
-      <div class="card-bar"><span><span class="idx">PROJ 02</span> · CIGNA</span><span>spaCy · Transformers · SageMaker</span></div>
-      <div class="card-body">
-        <div class="card-title">Patient Risk Scoring & Clinical NLP</div>
-        <div class="card-sub">Early-risk detection from structured + unstructured data</div>
-
-        <div class="card-label">PROBLEM</div>
-        <div class="card-text">Care teams lacked an early, reliable way to flag at-risk patients, and useful signal was locked inside unstructured clinical notes.</div>
-
-        <div class="card-label">APPROACH</div>
-        <div class="card-text">Built risk-scoring models and applied NLP to extract structured signal from clinical text, then productionized with Docker and AWS SageMaker with active monitoring.</div>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="val">+18%</div><div class="lab">RISK ID ACCURACY</div></div>
-          <div class="metric"><div class="val">-40%</div><div class="lab">MANUAL PREP</div></div>
-          <div class="metric"><div class="val">+25%</div><div class="lab">REPORTING EFF.</div></div>
+        <div class="footer">
+            🍻 Visit Liberty Liquors for the best Saint Patrick’s Day selection! 🍻<br> 414 Grand St suite 13, Jersey City, NJ 07302
+            <div class="social-icons">
+                <a href="https://www.instagram.com/libertyliquorsjc?igsh=Z3lncWJ5ZWJlajJuhttps://www.instagram.com/libertyliquorsjc?igsh=Z3lncWJ5ZWJlajJu" target="_blank">
+                    <img src="https://upload.wikimedia.org/wikipedia/commons/a/a5/Instagram_icon.png" alt="Instagram">
+                </a>
+            </div>
         </div>
-      </div>
     </div>
-
-    <div class="card">
-      <div class="card-bar"><span><span class="idx">PROJ 03</span> · INDEPENDENT</span><span>Isolation Forest · Scikit-learn · Python</span></div>
-      <div class="card-body">
-        <div class="card-title">Client Data-Usage Anomaly Detection</div>
-        <div class="card-sub">Unsupervised ML for contract/license usage monitoring</div>
-
-        <div class="card-label">PROBLEM</div>
-        <div class="card-text">Data licensing teams need to catch client usage that drifts outside contracted terms — volume spikes, off-hours access, or usage beyond licensed scope — without pre-labeled examples of what a violation looks like.</div>
-
-        <div class="card-label">APPROACH</div>
-        <div class="card-text">Built a synthetic client-usage dataset, engineered features relative to each client's own rolling baseline, and trained an Isolation Forest to flag anomalous days — validated against injected ground truth.</div>
-
-        <div class="metrics-row">
-          <div class="metric"><div class="val">0.83</div><div class="lab">PR-AUC</div></div>
-          <div class="metric"><div class="val">76%</div><div class="lab">PRECISION</div></div>
-          <div class="metric"><div class="val">76%</div><div class="lab">RECALL</div></div>
-        </div>
-
-        <div style="margin-top:16px;">
-          <a href="https://github.com/Sakshar95/client-usage-anomaly-detection" target="_blank"
-             style="font-family:'IBM Plex Mono',monospace; font-size:11.5px; color:var(--amber); text-decoration:none; border-bottom:1px solid var(--amber-dim);">
-             View repo on GitHub ↗
-          </a>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="skills">
-  <div class="sec-head">
-    <span class="sec-tag">03</span>
-    <span class="sec-title mono">CORE TOOLSET</span>
-  </div>
-
-  <div class="skill-groups">
-    <div>
-      <div class="skill-group-label">LANGUAGES & CORE</div>
-      <div class="pill-row">
-        <span class="pill">Python</span><span class="pill">SQL</span><span class="pill">R</span>
-      </div>
-    </div>
-    <div>
-      <div class="skill-group-label">ML & AI</div>
-      <div class="pill-row">
-        <span class="pill">Scikit-learn</span><span class="pill">XGBoost</span><span class="pill">TensorFlow</span>
-        <span class="pill">PyTorch</span><span class="pill">LightGBM</span>
-      </div>
-    </div>
-    <div>
-      <div class="skill-group-label">NLP & GENAI</div>
-      <div class="pill-row">
-        <span class="pill">Transformers</span><span class="pill">spaCy</span><span class="pill">NLTK</span>
-        <span class="pill">RAG</span><span class="pill">Prompt Eng.</span>
-      </div>
-    </div>
-    <div>
-      <div class="skill-group-label">DATA & PIPELINES</div>
-      <div class="pill-row">
-        <span class="pill">Spark</span><span class="pill">PySpark</span><span class="pill">Airflow</span>
-        <span class="pill">dbt</span><span class="pill">Hadoop</span>
-      </div>
-    </div>
-    <div>
-      <div class="skill-group-label">CLOUD & MLOPS</div>
-      <div class="pill-row">
-        <span class="pill">AWS SageMaker</span><span class="pill">S3</span><span class="pill">Lambda</span>
-        <span class="pill">Docker</span><span class="pill">MLflow</span><span class="pill">Kubernetes</span>
-      </div>
-    </div>
-    <div>
-      <div class="skill-group-label">VISUALIZATION & DATA</div>
-      <div class="pill-row">
-        <span class="pill">Tableau</span><span class="pill">Power BI</span><span class="pill">Snowflake</span>
-        <span class="pill">Redshift</span><span class="pill">PostgreSQL</span>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section id="education">
-  <div class="sec-head">
-    <span class="sec-tag">04</span>
-    <span class="sec-title mono">EDUCATION</span>
-  </div>
-
-  <div class="edu-row">
-    <div>
-      <div class="edu-school">Rutgers University, New Brunswick, NJ</div>
-      <div class="edu-deg">Master of Information Technology and Analytics</div>
-    </div>
-    <div class="edu-date">JAN 2025 — MAY 2026</div>
-  </div>
-  <div class="edu-row">
-    <div>
-      <div class="edu-school">Eastern Connecticut State University</div>
-      <div class="edu-deg">Bachelor of Computer Science</div>
-    </div>
-    <div class="edu-date">AUG 2020 — MAY 2022</div>
-  </div>
-</section>
-
-<footer id="contact">
-  <div class="sec-head">
-    <span class="sec-tag">05</span>
-    <span class="sec-title mono">CONTACT</span>
-  </div>
-  <div class="term-box">
-    <div class="l1">&gt; get contact_info</div>
-    <div>EMAIL &nbsp;&nbsp;<a href="mailto:Sakshar.bhardwaj95@gmail.com">Sakshar.bhardwaj95@gmail.com</a></div>
-    <div>PHONE &nbsp;&nbsp;+1 (860) 287-1097</div>
-    <div>LINKEDIN &nbsp;<a href="#" target="_blank">linkedin.com/in/sakshar-bhardwaj ↗</a></div>
-    <div>LOCATION &nbsp;Jersey City, NJ</div>
-  </div>
-  <div class="foot-note">// END OF PROFILE — THANK YOU FOR REVIEWING</div>
-</footer>
-
-<script>
-  const stats = [
-    "22% ▲ CREDIT MODEL ACCURACY",
-    "35% ▼ DATA PROCESSING TIME",
-    "18% ▲ PATIENT RISK ID ACCURACY",
-    "40% ▼ MANUAL DATA PREP",
-    "12% ▲ CUSTOMER ENGAGEMENT",
-    "28% ▲ DEPLOYMENT SPEED",
-    "25% ▲ REPORTING EFFICIENCY",
-    "16% ▲ PREDICTION ACCURACY (AISERA)"
-  ];
-  const colors = ["up","down","up","down","up","up","up","up"];
-  const el = document.getElementById('ticker');
-  let html = "";
-  for(let i=0;i<3;i++){
-    stats.forEach((s,idx)=>{
-      html += `<span class="${colors[idx]}">${s}</span>`;
-    });
-  }
-  el.innerHTML = html;
-</script>
-
 </body>
+
 </html>
